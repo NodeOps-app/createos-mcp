@@ -46,7 +46,7 @@ func NewSandboxMCPServer() *server.MCPServer {
 		server.WithLogging(),
 	)
 	for _, st := range sandboxTools() {
-		at, err := annotate(st.tool, st.tool.Name, st.title)
+		at, err := annotate(st.tool, st.title)
 		if err != nil {
 			panic(err)
 		}

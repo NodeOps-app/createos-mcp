@@ -82,9 +82,10 @@ func titleFromName(name string) string {
 }
 
 // annotate sets title, readOnlyHint, destructiveHint, idempotentHint and
-// openWorldHint from the tool's name. kindName is the CamelCase name used for
-// the rule lookup, so tools renamed for the Sandbox endpoint keep their class.
-func annotate(t mcp.Tool, kindName, title string) (mcp.Tool, error) {
+// openWorldHint from the tool's CamelCase name. Call it before renaming a tool
+// for the Sandbox endpoint so the renamed tool keeps its class.
+func annotate(t mcp.Tool, title string) (mcp.Tool, error) {
+	kindName := t.Name
 	kind, err := kindOf(kindName)
 	if err != nil {
 		return t, err
@@ -104,7 +105,7 @@ func annotate(t mcp.Tool, kindName, title string) (mcp.Tool, error) {
 
 // addTool registers a tool on the full server with annotations derived from its name.
 func addTool(s *server.MCPServer, t mcp.Tool, h server.ToolHandlerFunc) {
-	at, err := annotate(t, t.Name, "")
+	at, err := annotate(t, "")
 	if err != nil {
 		panic(err)
 	}

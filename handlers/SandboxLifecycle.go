@@ -14,8 +14,9 @@ import (
 const maxSandboxFileReadBytes = 1 << 20
 
 type sandboxIDParams struct {
-	ID   string                 `json:"id"`
-	Body map[string]interface{} `json:"body"`
+	ID     string                 `json:"id"`
+	Body   map[string]interface{} `json:"body"`
+	Egress []string               `json:"egress"`
 }
 
 func parseSandboxID(ctx context.Context, request mcp.CallToolRequest) (*AuthInfo, *sandboxIDParams, error) {
@@ -65,22 +66,10 @@ func GetSandboxEgressHandler(ctx context.Context, request mcp.CallToolRequest) (
 	return makeSandboxGetRequest(sandboxPath(params.ID, "/egress"), nil, authInfo)
 }
 
-type setSandboxEgressParams struct {
-	ID     string   `json:"id"`
-	Egress []string `json:"egress"`
-}
-
 func SetSandboxEgressHandler(ctx context.Context, request mcp.CallToolRequest) (*mcp.CallToolResult, error) {
-	authInfo, args, err := handleRequest(ctx, request)
+	authInfo, params, err := parseSandboxID(ctx, request)
 	if err != nil {
 		return nil, err
-	}
-	params, err := mcputils.ParamsParser[setSandboxEgressParams](args)
-	if err != nil {
-		return nil, fmt.Errorf("failed to parse parameters: %w", err)
-	}
-	if params.ID == "" {
-		return nil, fmt.Errorf("id is required")
 	}
 	egress := params.Egress
 	if egress == nil {
