@@ -303,3 +303,56 @@ func SandboxDelete(ctx context.Context, path string, queryParams map[string]stri
 
 	return resp, nil
 }
+
+// SandboxPut makes a JSON PUT request to the sandbox API with authentication.
+func SandboxPut(path string, body interface{}, authMethod string, authValue string) (*resty.Response, error) {
+	client, err := SandboxClient()
+	if err != nil {
+		return nil, err
+	}
+	req := client.R().SetBody(body)
+	if err := setAuth(req, authMethod, authValue); err != nil {
+		return nil, err
+	}
+
+	resp, err := req.Put(path)
+	if err != nil {
+		return nil, fmt.Errorf("sandbox PUT request failed: %w", err)
+	}
+	if resp.IsError() {
+		return resp, fmt.Errorf("sandbox API error (status %d)", resp.StatusCode())
+	}
+
+	return resp, nil
+}
+
+// SandboxFile uploads (data != nil, PUT) or downloads (data == nil, GET) raw
+// file bytes at an absolute path inside a sandbox.
+func SandboxFile(id, filePath string, data []byte, authMethod string, authValue string) (*resty.Response, error) {
+	client, err := SandboxClient()
+	if err != nil {
+		return nil, err
+	}
+	req := client.R().
+		SetPathParam("id", id).
+		SetQueryParam("path", filePath).
+		SetHeader("Accept", "application/octet-stream")
+	if err := setAuth(req, authMethod, authValue); err != nil {
+		return nil, err
+	}
+
+	var resp *resty.Response
+	if data != nil {
+		resp, err = req.SetHeader("Content-Type", "application/octet-stream").SetBody(data).Put("/v1/sandboxes/{id}/files")
+	} else {
+		resp, err = req.Get("/v1/sandboxes/{id}/files")
+	}
+	if err != nil {
+		return nil, fmt.Errorf("sandbox file request failed: %w", err)
+	}
+	if resp.IsError() {
+		return resp, fmt.Errorf("sandbox API error (status %d): %s", resp.StatusCode(), resp.String())
+	}
+
+	return resp, nil
+}
