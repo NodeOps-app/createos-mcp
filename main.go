@@ -238,7 +238,12 @@ func oauthAuthorizationServerHandler() http.Handler {
 
 		// Create OAuth Authorization Server Metadata
 		metadata := OAuthAuthorizationServerMetadata{
-			Issuer:                            config.Cfg.AuthorizationServerUrl,
+			// RFC 8414 section 3.3: the issuer must equal the authorization
+			// server identifier the client used to fetch this document. The
+			// protected-resource metadata names BaseURL as the authorization
+			// server (so DCR goes through /register below), so the issuer is
+			// BaseURL too. The authorize and token endpoints stay on id.nodeops.network.
+			Issuer:                            config.Cfg.BaseURL,
 			AuthorizationEndpoint:             config.Cfg.AuthorizationEndpoint,
 			TokenEndpoint:                     config.Cfg.TokenEndpoint,
 			ResponseTypesSupported:            config.Cfg.ResponseTypesSupported,
