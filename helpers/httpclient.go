@@ -9,12 +9,15 @@ import (
 	"github.com/go-resty/resty/v2"
 )
 
+const userAgent = "CreateOS-MCP"
+
 // BaseURL is the base URL for the backend API
 
 // Client returns a configured Resty client with base URL and auth token
 func Client() *resty.Client {
 	client := resty.New().
 		SetBaseURL(config.Cfg.APIBaseUrl).
+		SetHeader("User-Agent", userAgent).
 		SetHeader("Content-Type", "application/json").
 		SetHeader("Accept", "application/json")
 
@@ -28,6 +31,7 @@ func SandboxClient() (*resty.Client, error) {
 
 	client := resty.New().
 		SetBaseURL(config.Cfg.SandboxAPIBaseUrl).
+		SetHeader("User-Agent", userAgent).
 		SetHeader("Content-Type", "application/json").
 		SetHeader("Accept", "application/json")
 

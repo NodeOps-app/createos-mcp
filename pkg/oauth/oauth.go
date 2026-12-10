@@ -9,12 +9,14 @@ import (
 	"github.com/go-resty/resty/v2"
 )
 
+const userAgent = "CreateOS-MCP"
+
 type OAuthClient struct {
 	Client *resty.Client
 }
 
 func NewOAuthClient(baseURL string, token string) OAuthClient {
-	client := resty.New().SetBaseURL(baseURL).SetAuthToken(token)
+	client := resty.New().SetBaseURL(baseURL).SetAuthToken(token).SetHeader("User-Agent", userAgent)
 	return OAuthClient{
 		Client: client,
 	}
