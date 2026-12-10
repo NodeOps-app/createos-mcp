@@ -3,10 +3,15 @@ package handler
 import (
 	"context"
 	"fmt"
+	"net/url"
 
 	mcputils "github.com/NodeOps-app/createos-mcp/helpers"
 	"github.com/mark3labs/mcp-go/mcp"
 )
+
+func sandboxPath(id, suffix string) string {
+	return fmt.Sprintf("/v1/sandboxes/%s%s", url.PathEscape(id), suffix)
+}
 
 func handleRequest(ctx context.Context, request mcp.CallToolRequest) (*AuthInfo, map[string]interface{}, error) {
 	authInfo, err := GetAuthInfo(ctx, request)

@@ -54,6 +54,10 @@ func main() {
 		mcpHandler = authMiddleware(*config.Cfg, mcpHandler)
 		mux.Handle("/mcp", mcpHandler)
 
+		// Sandbox-only toolset for assistant directories (Claude, ChatGPT, Grok, Muse).
+		sandboxHandler := corsMiddleware(server.NewStreamableHTTPServer(NewSandboxMCPServer()))
+		mux.Handle("/sandbox/mcp", authMiddleware(*config.Cfg, sandboxHandler))
+
 		// Wrap the entire mux with logging middleware to log ALL requests
 		rootHandler := loggingMiddleware(mux)
 
