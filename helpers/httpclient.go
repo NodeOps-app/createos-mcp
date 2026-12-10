@@ -305,12 +305,12 @@ func SandboxDelete(ctx context.Context, path string, queryParams map[string]stri
 }
 
 // SandboxPut makes a JSON PUT request to the sandbox API with authentication.
-func SandboxPut(path string, body interface{}, authMethod string, authValue string) (*resty.Response, error) {
+func SandboxPut(ctx context.Context, path string, body interface{}, authMethod string, authValue string) (*resty.Response, error) {
 	client, err := SandboxClient()
 	if err != nil {
 		return nil, err
 	}
-	req := client.R().SetBody(body)
+	req := client.R().SetContext(ctx).SetHeader(requestid.Header, requestid.FromContext(ctx)).SetBody(body)
 	if err := setAuth(req, authMethod, authValue); err != nil {
 		return nil, err
 	}
@@ -328,12 +328,14 @@ func SandboxPut(path string, body interface{}, authMethod string, authValue stri
 
 // SandboxFile uploads (data != nil, PUT) or downloads (data == nil, GET) raw
 // file bytes at an absolute path inside a sandbox.
-func SandboxFile(id, filePath string, data []byte, authMethod string, authValue string) (*resty.Response, error) {
+func SandboxFile(ctx context.Context, id, filePath string, data []byte, authMethod string, authValue string) (*resty.Response, error) {
 	client, err := SandboxClient()
 	if err != nil {
 		return nil, err
 	}
 	req := client.R().
+		SetContext(ctx).
+		SetHeader(requestid.Header, requestid.FromContext(ctx)).
 		SetPathParam("id", id).
 		SetQueryParam("path", filePath).
 		SetHeader("Accept", "application/octet-stream")

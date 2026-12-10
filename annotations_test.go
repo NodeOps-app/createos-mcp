@@ -31,7 +31,28 @@ func checkAnnotations(t *testing.T, s *server.MCPServer, wantCount int) {
 }
 
 func TestFullServerAnnotations(t *testing.T) {
-	checkAnnotations(t, NewMCPServer(), 105)
+	checkAnnotations(t, NewMCPServer(), 114)
+
+	cases := map[string][3]bool{ // name: {readOnly, destructive, openWorld}
+		"WaitForSandboxProcess":    {true, false, false},
+		"CloseSandboxProcessStdin": {false, true, false},
+		"ResizeSandboxProcessPTY":  {false, true, false},
+		"SignalSandboxProcess":     {false, true, false},
+		"TerminateSandboxProcess":  {false, true, false},
+		"CreateSandboxProcess":     {false, false, true},
+		"WriteSandboxProcessInput": {false, true, true},
+	}
+	server := NewMCPServer()
+	for name, want := range cases {
+		st := server.GetTool(name)
+		if st == nil {
+			t.Fatalf("%s not registered", name)
+		}
+		a := st.Tool.Annotations
+		if *a.ReadOnlyHint != want[0] || *a.DestructiveHint != want[1] || *a.OpenWorldHint != want[2] {
+			t.Errorf("%s: readOnly=%v destructive=%v openWorld=%v, want %v %v %v", name, *a.ReadOnlyHint, *a.DestructiveHint, *a.OpenWorldHint, want[0], want[1], want[2])
+		}
+	}
 }
 
 func TestSandboxServerAnnotations(t *testing.T) {

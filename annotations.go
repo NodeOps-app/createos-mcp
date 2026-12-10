@@ -26,7 +26,7 @@ var kindByVerb = []struct {
 	verb string
 	kind toolKind
 }{
-	{"Get", readOnly}, {"List", readOnly}, {"Check", readOnly}, {"Download", readOnly},
+	{"Get", readOnly}, {"List", readOnly}, {"Check", readOnly}, {"Download", readOnly}, {"Wait", readOnly},
 	{"Create", additive}, {"Add", additive}, {"Attach", additive}, {"Assign", additive},
 	{"Deploy", additive}, {"Trigger", additive}, {"Retrigger", additive},
 	{"Wakeup", additive}, {"Upload", additive}, {"Unsuspend", additive},
@@ -36,6 +36,7 @@ var kindByVerb = []struct {
 	{"Delete", destructive}, {"Remove", destructive}, {"Revoke", destructive},
 	{"Cancel", destructive}, {"Detach", destructive}, {"Suspend", destructive},
 	{"Transfer", destructive}, {"Update", destructive}, {"Exec", destructive},
+	{"Close", destructive}, {"Resize", destructive}, {"Signal", destructive}, {"Terminate", destructive},
 	{"Buy", destructive},
 }
 
@@ -43,6 +44,8 @@ var kindByVerb = []struct {
 // read from GitHub. Everything else only touches the user's CreateOS account.
 var openWorldTools = map[string]bool{
 	"ExecSandbox":                    true,
+	"CreateSandboxProcess":           true,
+	"WriteSandboxProcessInput":       true,
 	"ForkSandbox":                    true,
 	"ResumeSandbox":                  true,
 	"CreateSandbox":                  true,

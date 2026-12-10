@@ -75,7 +75,7 @@ func SetSandboxEgressHandler(ctx context.Context, request mcp.CallToolRequest) (
 	if egress == nil {
 		egress = []string{}
 	}
-	resp, err := mcputils.SandboxPut(sandboxPath(params.ID, "/egress"), map[string]interface{}{"egress": egress}, authInfo.Method, authInfo.Value)
+	resp, err := mcputils.SandboxPut(authInfo.Context, sandboxPath(params.ID, "/egress"), map[string]interface{}{"egress": egress}, authInfo.Method, authInfo.Value)
 	if err != nil {
 		return nil, err
 	}
@@ -118,7 +118,7 @@ func WriteSandboxFileHandler(ctx context.Context, request mcp.CallToolRequest) (
 			return nil, fmt.Errorf("content is not valid base64: %w", err)
 		}
 	}
-	if _, err := mcputils.SandboxFile(params.ID, params.Path, data, authInfo.Method, authInfo.Value); err != nil {
+	if _, err := mcputils.SandboxFile(authInfo.Context, params.ID, params.Path, data, authInfo.Method, authInfo.Value); err != nil {
 		return nil, err
 	}
 	return mcp.NewToolResultText(fmt.Sprintf("Wrote %d bytes to %s", len(data), params.Path)), nil
@@ -129,7 +129,7 @@ func ReadSandboxFileHandler(ctx context.Context, request mcp.CallToolRequest) (*
 	if err != nil {
 		return nil, err
 	}
-	resp, err := mcputils.SandboxFile(params.ID, params.Path, nil, authInfo.Method, authInfo.Value)
+	resp, err := mcputils.SandboxFile(authInfo.Context, params.ID, params.Path, nil, authInfo.Method, authInfo.Value)
 	if err != nil {
 		return nil, err
 	}
