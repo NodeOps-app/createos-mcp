@@ -222,6 +222,7 @@ The server exposes **85+ tools** organized into the following categories:
 | **Account** | `GetCurrentUser`, `GetQuotas`, `GetSupportedProjectTypes` | User info, quotas, and platform capabilities |
 | **Transfers** | `TransferProject`, `GetProjectTransferUri`, `ListProjectTransferHistory` | Transfer project ownership between accounts |
 | **Sandboxes** | `CreateSandbox`, `ListSandboxes`, `GetSandbox`, `UpdateSandbox`, `ExecSandbox`, `DeleteSandbox` | Create, list, inspect, update, execute commands in, and destroy sandbox VMs |
+| **Sandbox Processes** | `CreateSandboxProcess`, `ListSandboxProcesses`, `GetSandboxProcess`, `WriteSandboxProcessInput`, `CloseSandboxProcessStdin`, `ResizeSandboxProcessPTY`, `SignalSandboxProcess`, `WaitForSandboxProcess`, `TerminateSandboxProcess` | Run and control persistent pipe and PTY processes inside sandboxes |
 | **Sandbox Disks** | `CreateDisk`, `ListDisks`, `GetDisk`, `DeleteDisk`, `AttachSandboxDisk`, `DetachSandboxDisk`, `ListSandboxDisks` | Register S3 disks and attach them to sandboxes |
 | **Sandbox Networks** | `CreateNetwork`, `ListNetworks`, `GetNetwork`, `DeleteNetwork`, `AttachSandboxNetwork`, `DetachSandboxNetwork` | Create private sandbox networks and manage membership |
 
