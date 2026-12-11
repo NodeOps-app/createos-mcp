@@ -1,0 +1,5308 @@
+{
+  "author": "NodeOps",
+  "authorUrl": "https://nodeops.network",
+  "cloudEndpoint": "https://api-createos.nodeops.network/mcp",
+  "description": "Deploy, manage, and scale full-stack applications directly from your AI assistant. 110+ MCP tools covering projects, deployments, environments, domains, databases, security scanning, analytics, GitHub integration, template marketplace, and more. Supports GitHub repos, Docker containers, and file uploads across 11 runtimes and 15 frameworks.",
+  "homepage": "https://nodeops.network/createos/mcp",
+  "identifier": "nodeops-app-createos-mcp",
+  "name": "CreateOS MCP",
+  "prompts": [],
+  "resources": [],
+  "tags": [
+    "deployment",
+    "hosting",
+    "cloud",
+    "docker",
+    "github",
+    "devops",
+    "infrastructure",
+    "databases",
+    "security",
+    "analytics",
+    "environments",
+    "domains",
+    "templates",
+    "ai-agents"
+  ],
+  "tools": [
+    {
+      "name": "AddProjectsToApp",
+      "description": "Add projects to app - Associates one or more projects with an app",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "description": "App unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "projectIds": {
+                "description": "List of project IDs to add to or remove from the app",
+                "example": [
+                  "550e8400-e29b-41d4-a716-446655440000",
+                  "550e8400-e29b-41d4-a716-446655440001"
+                ],
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "projectIds"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "app_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Add projects to app",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "AddServicesToApp",
+      "description": "Add services to app - Associates one or more services with an app",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "description": "App unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "serviceIds": {
+                "description": "List of service IDs to add to or remove from the app",
+                "example": [
+                  "550e8400-e29b-41d4-a716-446655440000",
+                  "550e8400-e29b-41d4-a716-446655440001"
+                ],
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "serviceIds"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "app_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Add services to app",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "AssignDeploymentToProjectEnvironment",
+      "description": "Assign deployment to environment - Assigns a deployment to a project environment",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "deploymentId": {
+                "example": "550e8400-e29b-41d4-a716-446655440000",
+                "format": "uuid",
+                "type": "string"
+              }
+            },
+            "required": [
+              "deploymentId"
+            ],
+            "type": "object"
+          },
+          "environment_id": {
+            "description": "Environment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "environment_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Assign deployment to project environment",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "AttachSandboxDisk",
+      "description": "Live-attach a disk to a running sandbox.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "disk_id": {
+                "description": "Disk id or user-scoped disk name.",
+                "example": "my-data",
+                "type": "string"
+              },
+              "mount_path": {
+                "description": "Absolute mount path inside the sandbox guest.",
+                "example": "/mnt/data",
+                "type": "string"
+              },
+              "sub_path": {
+                "description": "Optional bucket prefix to mount.",
+                "example": "team-a/",
+                "type": "string"
+              }
+            },
+            "required": [
+              "disk_id",
+              "mount_path"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Attach sandbox disk",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "AttachSandboxNetwork",
+      "description": "Attach a sandbox to a private network.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "id": {
+                "description": "Network name or net-<ulid> id.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Attach sandbox network",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "BuyProjectTemplate",
+      "description": "Buy project template - Purchases the template using the user's credits. Deducts template amount from user balance and creates a purchase record. User must not have already purchased this template.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "template_id"
+        ]
+      },
+      "annotations": {
+        "title": "Buy project template",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CancelDeployment",
+      "description": "Cancel deployment - Cancels a deployment that is in queue or building state",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "description": "Deployment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "deployment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Cancel deployment",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CheckAPIKeyUniqueName",
+      "description": "Check if API key name is available - Checks if an API key name is available for the authenticated user",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "uniqueName": {
+                "description": "API key name to check for availability",
+                "example": "my-api-key",
+                "maxLength": 48,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9-]+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "uniqueName"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Check API key unique name",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CheckProjectEnvironmentUniqueName",
+      "description": "Check if environment unique name is available - Checks if an environment unique name is available for a project",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "uniqueName": {
+                "example": "production",
+                "maxLength": 32,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9-]+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "uniqueName"
+            ],
+            "type": "object"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Check project environment unique name",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CheckProjectUniqueName",
+      "description": "Check if project unique name is available - Checks if a project unique name is available for the authenticated user",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "uniqueName": {
+                "example": "my-awesome-app",
+                "maxLength": 32,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9-]+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "uniqueName"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Check project unique name",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CloseSandboxProcessStdin",
+      "description": "Close stdin for a managed pipe process.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "process_id": {
+            "description": "Managed process identifier.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "process_id"
+        ]
+      },
+      "annotations": {
+        "title": "Close sandbox process stdin",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CreateAPIKey",
+      "description": "Create API key - Creates a new API key for the authenticated user",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "description": {
+                "example": "API key for production use",
+                "maxLength": 2048,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9 _-]+$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "expiryAt": {
+                "description": "Expiration date and time (must be in the future)",
+                "example": "2025-12-31T23:59:59Z",
+                "format": "date-time",
+                "type": "string"
+              },
+              "name": {
+                "example": "my-api-key",
+                "maxLength": 48,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9-]+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "expiryAt"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Create API key",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CreateApp",
+      "description": "Create app - Creates a new app to organize projects and services",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "color": {
+                "description": "Hex color code for the app (defaults to",
+                "example": "#3B82F6",
+                "pattern": "^#[0-9A-Fa-f]{6}$",
+                "type": "string"
+              },
+              "description": {
+                "description": "Description of the app",
+                "example": "A collection of related projects and services",
+                "maxLength": 2048,
+                "minLength": 1,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Name of the app",
+                "example": "My Application",
+                "maxLength": 255,
+                "minLength": 2,
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Create app",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CreateCronjob",
+      "description": "Create a cronjob - Creates a new cronjob for a project. The cronjob can be of type http or artifact. HTTP type cronjobs call a configured HTTP endpoint on the specified schedule. Maximum of 4 cronjobs per project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "environmentId": {
+                "description": "Environment to run the cronjob in",
+                "format": "uuid",
+                "type": "string"
+              },
+              "name": {
+                "description": "Name of the cronjob",
+                "example": "health-check",
+                "maxLength": 255,
+                "minLength": 1,
+                "type": "string"
+              },
+              "schedule": {
+                "description": "Cron schedule expression",
+                "example": "*/5 * * * *",
+                "maxLength": 256,
+                "type": "string"
+              },
+              "settings": {
+                "description": "Cronjob type-specific settings",
+                "oneOf": [
+                  {
+                    "properties": {
+                      "body": {
+                        "description": "Request body",
+                        "maxLength": 65536,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "headers": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "HTTP headers to include in the request",
+                        "example": {
+                          "Authorization": "Bearer token"
+                        },
+                        "type": "object"
+                      },
+                      "method": {
+                        "description": "HTTP method",
+                        "enum": [
+                          "GET",
+                          "POST",
+                          "PUT",
+                          "DELETE",
+                          "PATCH",
+                          "HEAD"
+                        ],
+                        "example": "GET",
+                        "type": "string"
+                      },
+                      "path": {
+                        "description": "Request path (must start with /)",
+                        "example": "/api/health",
+                        "maxLength": 2048,
+                        "type": "string"
+                      },
+                      "timeoutInSeconds": {
+                        "description": "Request timeout in seconds",
+                        "example": 5,
+                        "maximum": 5,
+                        "minimum": 1,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "method"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": {
+                "description": "Type of the cronjob",
+                "enum": [
+                  "http",
+                  "artifact"
+                ],
+                "example": "http",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "schedule",
+              "type",
+              "environmentId"
+            ],
+            "type": "object"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Create cronjob",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CreateDeployment",
+      "description": "Create deployment - Creates a new deployment for an image type project. The image must be a valid Docker image reference that exists in the registry. This endpoint is only available for image type projects.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "image": {
+                "description": "Docker image reference (e.g., nginx:latest, myapp:v1.0.0)",
+                "example": "nginx:latest",
+                "type": "string"
+              }
+            },
+            "required": [
+              "image"
+            ],
+            "type": "object"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Create deployment",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "CreateDisk",
+      "description": "Register an S3-compatible bucket as a sandbox disk.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "name": {
+                "description": "User-scoped disk name. Lowercase alphanumeric plus dash, 1 to 63 chars.",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,62}$",
+                "example": "my-data",
+                "type": "string"
+              },
+              "kind": {
+                "description": "Disk backend kind. Currently only s3 is supported.",
+                "enum": [
+                  "s3"
+                ],
+                "type": "string"
+              },
+              "config": {
+                "properties": {
+                  "bucket": {
+                    "type": "string",
+                    "example": "my-data-bucket"
+                  },
+                  "endpoint": {
+                    "type": "string",
+                    "example": "https://s3.amazonaws.com"
+                  },
+                  "region": {
+                    "type": "string",
+                    "example": "us-east-1"
+                  },
+                  "use_path_style": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "bucket",
+                  "endpoint"
+                ],
+                "type": "object"
+              },
+              "credentials": {
+                "properties": {
+                  "access_key": {
+                    "type": "string"
+                  },
+                  "secret_key": {
+                    "format": "password",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "access_key",
+                  "secret_key"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "name",
+              "kind",
+              "config",
+              "credentials"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Create disk",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CreateDomain",
+      "description": "Create domain - Adds a custom domain to a project. The domain must be unique and not already in use by another project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "environmentId": {
+                "description": "Optional environment ID to assign the domain to",
+                "example": "550e8400-e29b-41d4-a716-446655440000",
+                "format": "uuid",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Domain name (must be a valid domain)",
+                "example": "example.com",
+                "maxLength": 255,
+                "minLength": 3,
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Create domain",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CreateNetwork",
+      "description": "Create a private sandbox network.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "name": {
+                "description": "User-facing network name.",
+                "example": "backend",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Create network",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CreateProject",
+      "description": "Create a new project - Creates a new project with source code configuration and build settings. The project can be linked to a VCS repository (e.g., GitHub) and configured with framework/runtime settings for automated builds and deployments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "appId": {
+                "description": "Optional app ID to associate the project with",
+                "example": "550e8400-e29b-41d4-a716-446655440000",
+                "format": "uuid",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "description": "Detailed description of the project",
+                "example": "A full-stack application built with Next js and TypeScript",
+                "maxLength": 2048,
+                "minLength": 4,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "displayName": {
+                "description": "Human-readable display name for the project",
+                "example": "My Awesome Application",
+                "maxLength": 48,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9 _-]+$",
+                "type": "string"
+              },
+              "enabledSecurityScan": {
+                "default": false,
+                "description": "Enable security scanning for the project",
+                "example": false,
+                "type": "boolean"
+              },
+              "settings": {
+                "description": "Build and runtime settings for the project. For VCS projects: use VCSSettings schema. For image projects: use ImageSettings schema. For upload projects: use UploadSettings schema.",
+                "oneOf": [
+                  {
+                    "description": "Build and runtime settings for VCS projects",
+                    "properties": {
+                      "buildCommand": {
+                        "description": "Command to build the project",
+                        "example": "npm run build",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "buildDir": {
+                        "description": "Directory where build output is located",
+                        "example": "dist",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "buildFlag": {
+                        "description": "Additional flags to pass to the build command",
+                        "example": "-trimpath",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "buildFlags": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "Build-time environment variables (also accepts buildVars)",
+                        "example": {
+                          "NEXT_PUBLIC_API_URL": "https://api.example.com",
+                          "NODE_ENV": "production"
+                        },
+                        "type": "object"
+                      },
+                      "buildVars": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "Build-time environment variables (alternative to buildFlags)",
+                        "example": {
+                          "NEXT_PUBLIC_API_URL": "https://api.example.com",
+                          "NODE_ENV": "production"
+                        },
+                        "type": "object"
+                      },
+                      "directoryPath": {
+                        "description": "Project directory path within the repository (defaults to root)",
+                        "example": ".",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "framework": {
+                        "description": "Framework name (e.g., nextjs, reactjs-spa, reactjs-ssr). If specified, runtime must be compatible.",
+                        "example": "nextjs",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "hasDockerfile": {
+                        "default": false,
+                        "description": "Whether the project has a Dockerfile (if true, build settings may be ignored)",
+                        "example": false,
+                        "type": "boolean"
+                      },
+                      "ignoreBranches": {
+                        "description": "List of exact branch names to ignore for automatic deployments (not regex patterns)",
+                        "example": [
+                          "develop",
+                          "staging"
+                        ],
+                        "items": {
+                          "maxLength": 255,
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "installCommand": {
+                        "description": "Command to install dependencies",
+                        "example": "npm install",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "port": {
+                        "description": "Port number the application listens on",
+                        "example": 3000,
+                        "maximum": 65535,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "runCommand": {
+                        "description": "Command to run the application",
+                        "example": "npm run start",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "runEnvs": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "Runtime environment variables",
+                        "example": {
+                          "API_KEY": "secret-key",
+                          "DATABASE_URL": "postgresql://localhost:5432/mydb"
+                        },
+                        "type": "object"
+                      },
+                      "runFlag": {
+                        "description": "Additional flags to pass to the run command",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "runtime": {
+                        "description": "Runtime environment (e.g., node:20, golang:1.25, bun:1.3). Required if framework is not specified.",
+                        "example": "node:20",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "useBuildAI": {
+                        "default": false,
+                        "description": "Whether to use Build AI for automated build configuration",
+                        "example": false,
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "description": "Settings for image type projects",
+                    "not": {
+                      "properties": {
+                        "buildCommand": {
+                          "type": "string"
+                        },
+                        "directoryPath": {
+                          "type": "string"
+                        },
+                        "framework": {
+                          "type": "string"
+                        },
+                        "hasDockerfile": {
+                          "type": "boolean"
+                        },
+                        "ignoreBranches": {
+                          "items": {
+                            "type": "string"
+                          },
+                          "type": "array"
+                        },
+                        "installCommand": {
+                          "type": "string"
+                        },
+                        "runtime": {
+                          "type": "string"
+                        },
+                        "useBuildAI": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "properties": {
+                      "port": {
+                        "description": "Port number the application listens on",
+                        "example": 8080,
+                        "maximum": 65535,
+                        "minimum": 1,
+                        "type": "integer"
+                      },
+                      "runEnvs": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "Runtime environment variables",
+                        "example": {
+                          "API_KEY": "secret-key",
+                          "DATABASE_URL": "postgresql://localhost:5432/mydb"
+                        },
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "port"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "allOf": [
+                      {
+                        "not": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "port": {
+                              "maximum": 65535,
+                              "minimum": 1,
+                              "type": "integer"
+                            },
+                            "runEnvs": {
+                              "additionalProperties": {
+                                "type": "string"
+                              },
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "port"
+                          ],
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "not": {
+                          "anyOf": [
+                            {
+                              "properties": {
+                                "ignoreBranches": {
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "type": "array"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            {
+                              "properties": {
+                                "buildFlags": {
+                                  "additionalProperties": {
+                                    "type": "string"
+                                  },
+                                  "type": "object"
+                                }
+                              },
+                              "type": "object"
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "description": "Build and runtime settings for upload type projects",
+                    "properties": {
+                      "buildCommand": {
+                        "description": "Command to build the project",
+                        "example": "npm run build",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "buildDir": {
+                        "description": "Directory where build output is located",
+                        "example": "dist",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "buildFlag": {
+                        "description": "Additional flags to pass to the build command",
+                        "example": "-trimpath",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "buildVars": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "Build-time environment variables",
+                        "example": {
+                          "NEXT_PUBLIC_API_URL": "https://api.example.com",
+                          "NODE_ENV": "production"
+                        },
+                        "type": "object"
+                      },
+                      "directoryPath": {
+                        "description": "Project directory path within the uploaded files (defaults to root)",
+                        "example": ".",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "framework": {
+                        "description": "Framework name (e.g., nextjs, reactjs-spa, reactjs-ssr). Required if useBuildAI is false and hasDockerfile is false.",
+                        "example": "nextjs",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "hasDockerfile": {
+                        "default": false,
+                        "description": "Whether the project has a Dockerfile (if true, build settings may be ignored)",
+                        "example": false,
+                        "type": "boolean"
+                      },
+                      "installCommand": {
+                        "description": "Command to install dependencies",
+                        "example": "npm install",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "port": {
+                        "description": "Port number the application listens on",
+                        "example": 80,
+                        "maximum": 65535,
+                        "minimum": 1,
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "runCommand": {
+                        "description": "Command to run the application",
+                        "example": "npm run start",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "runEnvs": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "Runtime environment variables",
+                        "example": {
+                          "API_KEY": "secret-key",
+                          "DATABASE_URL": "postgresql://localhost:5432/mydb"
+                        },
+                        "type": "object"
+                      },
+                      "runFlag": {
+                        "description": "Additional flags to pass to the run command",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "runtime": {
+                        "description": "Runtime environment (e.g., node:20, golang:1.25, bun:1.3, build-ai). Use \"build-ai\" to enable Build AI.",
+                        "example": "build-ai",
+                        "maxLength": 255,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "useBuildAI": {
+                        "default": false,
+                        "description": "Whether to use Build AI for automated build configuration (should be true when runtime is \"build-ai\")",
+                        "example": true,
+                        "type": "boolean"
+                      }
+                    },
+                    "type": "object"
+                  }
+                ]
+              },
+              "source": {
+                "description": "Source configuration for the project. For VCS projects: must include vcsName, vcsInstallationId, and vcsRepoId. For image and upload projects: should be an empty object {}.",
+                "oneOf": [
+                  {
+                    "additionalProperties": false,
+                    "description": "Source configuration for VCS projects",
+                    "properties": {
+                      "vcsInstallationId": {
+                        "description": "GitHub App installation ID (must be connected to user's account)",
+                        "example": "12345678",
+                        "type": "string"
+                      },
+                      "vcsName": {
+                        "description": "Version control system name",
+                        "enum": [
+                          "github"
+                        ],
+                        "example": "github",
+                        "type": "string"
+                      },
+                      "vcsRepoId": {
+                        "description": "GitHub repository ID",
+                        "example": "98765432",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "vcsName",
+                      "vcsInstallationId",
+                      "vcsRepoId"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "additionalProperties": false,
+                    "description": "Source configuration for image and upload projects (empty object)",
+                    "example": {},
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": {
+                "description": "Type of project source",
+                "enum": [
+                  "vcs",
+                  "image",
+                  "upload"
+                ],
+                "example": "vcs",
+                "type": "string"
+              },
+              "uniqueName": {
+                "description": "Unique identifier for the project (per user). Must be unique across all projects for the user.",
+                "example": "my-awesome-app",
+                "maxLength": 32,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9-]+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "uniqueName",
+              "displayName",
+              "type",
+              "settings"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Create project",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CreateProjectEnvironment",
+      "description": "Create project environment - Creates a new environment for a project. For VCS projects: branch is required and must exist in the repository. For image projects: branch should be omitted or null.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "branch": {
+                "description": "Git branch name for VCS projects (required for VCS projects, must exist in repository). For image projects, this field should be omitted or null.",
+                "example": "main",
+                "maxLength": 255,
+                "minLength": 1,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "example": "Production environment",
+                "maxLength": 2048,
+                "minLength": 4,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "displayName": {
+                "description": "Display name for the environment",
+                "example": "Production",
+                "maxLength": 48,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9 _-]+$",
+                "type": "string"
+              },
+              "isAutoPromoteEnabled": {
+                "default": false,
+                "description": "Enable automatic promotion of deployments",
+                "example": false,
+                "type": "boolean"
+              },
+              "resources": {
+                "properties": {
+                  "cpu": {
+                    "description": "CPU in millicores",
+                    "example": 500,
+                    "maximum": 500,
+                    "minimum": 200,
+                    "type": "integer"
+                  },
+                  "memory": {
+                    "description": "Memory in MB",
+                    "example": 1024,
+                    "maximum": 1024,
+                    "minimum": 500,
+                    "type": "integer"
+                  },
+                  "replicas": {
+                    "description": "Number of replicas",
+                    "example": 2,
+                    "maximum": 3,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "cpu",
+                  "memory",
+                  "replicas"
+                ],
+                "type": "object"
+              },
+              "settings": {
+                "description": "Environment settings (runtime environment variables)",
+                "properties": {
+                  "runEnvs": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "example": {
+                      "API_KEY": "prod-key",
+                      "DATABASE_URL": "postgresql://prod-db:5432/mydb"
+                    },
+                    "type": "object"
+                  }
+                },
+                "type": "object"
+              },
+              "uniqueName": {
+                "example": "production",
+                "maxLength": 32,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9-]+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "displayName",
+              "uniqueName",
+              "description",
+              "settings",
+              "resources"
+            ],
+            "type": "object"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Create project environment",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CreateProjectTemplate",
+      "description": "Create project template - Creates a new project template in draft status from an existing project and environment. User can have at most 10 templates in draft or under review.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "amount": {
+                "default": 0,
+                "maximum": 5000,
+                "minimum": 0,
+                "type": "number"
+              },
+              "buildResources": {
+                "description": "CPU/memory/timeout for build",
+                "type": "object"
+              },
+              "categories": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "type": "array"
+              },
+              "deploymentResources": {
+                "description": "CPU/memory/replicas for deployment",
+                "type": "object"
+              },
+              "description": {
+                "maxLength": 10000,
+                "minLength": 100,
+                "type": "string"
+              },
+              "environmentConfiguration": {
+                "description": "Environment settings and resources (settings, resources)",
+                "type": "object"
+              },
+              "environmentId": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "imageUri": {
+                "maxLength": 100,
+                "type": "string"
+              },
+              "name": {
+                "description": "Display name for the template",
+                "maxLength": 100,
+                "minLength": 10,
+                "type": "string"
+              },
+              "overview": {
+                "maxLength": 10000,
+                "minLength": 100,
+                "type": "string"
+              },
+              "projectConfiguration": {
+                "description": "VCS project settings (e.g. runtime, framework, buildCommand)",
+                "type": "object"
+              },
+              "projectId": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "useCases": {
+                "maxLength": 10000,
+                "minLength": 100,
+                "type": "string"
+              },
+              "videoUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "overview",
+              "projectId",
+              "environmentId",
+              "useCases",
+              "imageUri",
+              "projectConfiguration",
+              "environmentConfiguration",
+              "deploymentResources",
+              "buildResources"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Create project template",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "CreateSandbox",
+      "description": "Create a sandbox VM in the sandbox control plane.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "shape": {
+                "description": "Required sandbox shape. Use the sandbox API's GET /v1/shapes endpoint to discover available values.",
+                "example": "s-1vcpu-256mb",
+                "type": "string"
+              },
+              "rootfs": {
+                "description": "Root filesystem catalog name. Empty means host default.",
+                "example": "devbox:1",
+                "type": "string"
+              },
+              "name": {
+                "description": "User-facing sandbox name, unique per user among non-terminal sandboxes. Omit to auto-generate.",
+                "example": "brave-otter",
+                "type": "string"
+              },
+              "networks": {
+                "description": "Private networks to join at create time. Each entry is {\"id\":\"<name-or-network-id>\"}.",
+                "items": {
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "disk_mib": {
+                "description": "Disk size in MiB. 0 or omitted uses the shape default.",
+                "format": "int64",
+                "type": "integer"
+              },
+              "egress": {
+                "description": "Network egress allowlist entries. Use host[:port], ip[:port], cidr[:port], or *.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "envs": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Environment variables exported into every exec invocation. Keys must be declared here before exec overrides can use them.",
+                "type": "object"
+              },
+              "ssh_pubkeys": {
+                "description": "OpenSSH public keys authorized for SSH gateway tunnel/shell access.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "host_id": {
+                "description": "Optional host pin. Empty lets the scheduler choose.",
+                "type": "string"
+              },
+              "region": {
+                "description": "Optional placement region.",
+                "example": "us",
+                "type": "string"
+              },
+              "ingress_enabled": {
+                "description": "Whether HTTP ingress is enabled for this sandbox.",
+                "type": "boolean"
+              },
+              "auto_pause_after_seconds": {
+                "description": "Idle timeout in seconds. Valid range is 60 to 86400. Null or omitted disables auto-pause.",
+                "maximum": 86400,
+                "minimum": 60,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "disks": {
+                "description": "S3 disks to mount at create time.",
+                "items": {
+                  "properties": {
+                    "disk_id": {
+                      "type": "string"
+                    },
+                    "mount_path": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "disk_id",
+                    "mount_path"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "shape"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Create sandbox",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "CreateSandboxProcess",
+      "description": "Create a persistent managed pipe or PTY process inside a running sandbox.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "cmd": {
+                "description": "Executable name or path. Required for pipe processes; omit to use the default shell for a PTY.",
+                "type": "string"
+              },
+              "args": {
+                "description": "Arguments passed directly to the executable without shell parsing.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "cwd": {
+                "description": "Working directory inside the sandbox.",
+                "type": "string"
+              },
+              "env": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Environment variables for the process.",
+                "type": "object"
+              },
+              "pty": {
+                "description": "Include this object to create a persistent PTY; omit it for separate stdin, stdout, and stderr pipes.",
+                "properties": {
+                  "rows": {
+                    "default": 24,
+                    "maximum": 65535,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "cols": {
+                    "default": 80,
+                    "maximum": 65535,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "type": [
+                  "object",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Create sandbox process",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "DeleteApp",
+      "description": "Delete app - Deletes an app. Projects and services associated with the app will have their app_id set to null.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "description": "App unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "app_id"
+        ]
+      },
+      "annotations": {
+        "title": "Delete app",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DeleteCronjob",
+      "description": "Delete a cronjob - Deletes a cronjob. The cronjob will be soft-deleted.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cronjob_id": {
+            "description": "Cronjob unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "cronjob_id"
+        ]
+      },
+      "annotations": {
+        "title": "Delete cronjob",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DeleteDeployment",
+      "description": "Delete deployment - Marks a deployment for deletion",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "description": "Deployment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "deployment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Delete deployment",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DeleteDisk",
+      "description": "Soft-delete a sandbox disk. Bucket contents are not touched.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id_or_name": {
+            "description": "Disk id, such as disk_<ulid>, or user-scoped disk name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id_or_name"
+        ]
+      },
+      "annotations": {
+        "title": "Delete disk",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DeleteDomain",
+      "description": "Delete domain - Deletes a custom domain from the project",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain_id": {
+            "description": "Domain unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "domain_id"
+        ]
+      },
+      "annotations": {
+        "title": "Delete domain",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DeleteNetwork",
+      "description": "Delete a private sandbox network. The network must have no active members.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Network name or net-<ulid> id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "title": "Delete network",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DeleteProject",
+      "description": "Delete project - Marks a project for deletion. The project will be asynchronously deleted along with all associated resources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "annotations": {
+        "title": "Delete project",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DeleteProjectEnvironment",
+      "description": "Delete project environment - Deletes a project environment",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "environment_id": {
+            "description": "Environment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "environment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Delete project environment",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DeleteProjectTemplate",
+      "description": "Delete project template - Soft-deletes the project template. User must own the template.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "template_id"
+        ]
+      },
+      "annotations": {
+        "title": "Delete project template",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DeleteSandbox",
+      "description": "Destroy a sandbox VM. The backend treats deleting an already terminal sandbox idempotently.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "title": "Delete sandbox",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DeployProjectTemplateViaGithub",
+      "description": "Deploy purchased template via GitHub - Starts an async job to deploy the purchased template to a GitHub repository using the given installation. User must have the GitHub account connected and have capacity to create a new project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "installationId": {
+                "description": "GitHub App installation ID",
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "installationId"
+            ],
+            "type": "object"
+          },
+          "purchase_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "purchase_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Deploy project template via github",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "DetachSandboxDisk",
+      "description": "Detach one disk mount from a sandbox. Bucket contents are not touched.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "disk_id": {
+            "description": "Disk id, always disk_<ulid> for detach.",
+            "type": "string"
+          },
+          "mount_path": {
+            "description": "Absolute mount path for the attachment to detach.",
+            "example": "/mnt/data",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "disk_id",
+          "mount_path"
+        ]
+      },
+      "annotations": {
+        "title": "Detach sandbox disk",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DetachSandboxNetwork",
+      "description": "Detach a sandbox from a private network.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "network": {
+            "description": "Network name or net-<ulid> id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "network"
+        ]
+      },
+      "annotations": {
+        "title": "Detach sandbox network",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DownloadDeployment",
+      "description": "Download deployment files - Gets a signed URL to download the deployment files. Only available for upload type projects.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "description": "Deployment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "deployment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Download deployment",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "DownloadProjectTemplate",
+      "description": "Get download URL for purchased template - Returns a signed URL to download the purchased template zip. Purchase must belong to the authenticated user.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "purchase_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "purchase_id"
+        ]
+      },
+      "annotations": {
+        "title": "Download project template",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ExecSandbox",
+      "description": "Run a buffered command inside a sandbox VM.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "cmd": {
+                "description": "Program to execute inside the VM, absolute or PATH-resolved.",
+                "example": "ls",
+                "type": "string"
+              },
+              "args": {
+                "description": "Arguments passed directly to the executable without shell parsing.",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "stdin": {
+                "description": "Optional stdin passed to the process.",
+                "type": "string"
+              },
+              "env": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Per-exec environment overrides. Keys must have been declared in the sandbox envs at create time.",
+                "type": "object"
+              },
+              "stream": {
+                "description": "Streaming exec is not supported by this MCP tool yet. Leave false or omit.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "cmd"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Exec sandbox",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "GetBuildLogs",
+      "description": "Get build logs - Retrieves build logs for a deployment",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "description": "Deployment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "skip": {
+            "default": 0,
+            "description": "Number of log lines to skip",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id",
+          "deployment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get build logs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetCronjob",
+      "description": "Get a cronjob - Retrieves details of a specific cronjob.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cronjob_id": {
+            "description": "Cronjob unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "cronjob_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get cronjob",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetCurrentUser",
+      "description": "Get current user - Returns information about the currently authenticated user",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Get current user",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetDeployment",
+      "description": "Get deployment - Retrieves detailed information about a specific deployment",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "description": "Deployment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "deployment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get deployment",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetDeploymentLogs",
+      "description": "Get deployment logs - Retrieves runtime logs for a deployed application",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "description": "Deployment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "since-seconds": {
+            "default": 60,
+            "description": "Number of seconds to look back for logs",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id",
+          "deployment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get deployment logs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetDisk",
+      "description": "Get sandbox disk metadata by id or name. Credentials are never returned by the API.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id_or_name": {
+            "description": "Disk id, such as disk_<ulid>, or user-scoped disk name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id_or_name"
+        ]
+      },
+      "annotations": {
+        "title": "Get disk",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetGithubRepositoryContent",
+      "description": "Get repository content - Retrieves the file tree structure of a repository",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "branch": {
+                "description": "Branch name",
+                "example": "main",
+                "type": "string"
+              },
+              "repository": {
+                "description": "Repository full name (owner/repo)",
+                "example": "owner/repo",
+                "type": "string"
+              },
+              "treeSha": {
+                "description": "SHA of the tree to get (optional, defaults to branch)",
+                "example": "abc123def456",
+                "type": "string"
+              }
+            },
+            "required": [
+              "repository",
+              "branch"
+            ],
+            "type": "object"
+          },
+          "installation_id": {
+            "description": "GitHub App installation ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "installation_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Get github repository content",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "GetNetwork",
+      "description": "Get one sandbox network, including members.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Network name or net-<ulid> id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "title": "Get network",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetProject",
+      "description": "Get project by ID - Retrieves detailed information about a specific project",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get project",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetProjectEnvironmentLogs",
+      "description": "Get environment logs - Retrieves runtime logs for a project environment",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "environment_id": {
+            "description": "Environment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "since-seconds": {
+            "default": 60,
+            "description": "Number of seconds to look back for logs",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_id",
+          "environment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get project environment logs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetProjectTemplate",
+      "description": "Get project template by ID - Returns a single project template by ID. Listed templates are public; draft/under review/rejected are visible only to the owner. Optional auth; when authenticated, includes purchase info.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "template_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get project template",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetProjectTransferUri",
+      "description": "Get project transfer URI - Generates a transfer URI and token that can be used to transfer project ownership to another user. The token is valid for 6 hours.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get project transfer uri",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetQuotas",
+      "description": "Get global quotas - Returns the current usage quotas for the authenticated user including projects and API keys limits",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Get quotas",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetSandbox",
+      "description": "Get one sandbox VM by id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "title": "Get sandbox",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetSandboxProcess",
+      "description": "Inspect a managed process or PTY, including state and retained output sequence metadata.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "process_id": {
+            "description": "Managed process identifier returned by CreateSandboxProcess.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "process_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get sandbox process",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetSecurityScan",
+      "description": "Get security scan report - Retrieves the security scan report for a deployment",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "description": "Deployment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "deployment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get security scan",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetSecurityScanDownloadUri",
+      "description": "Download security scan report - Gets a signed URL to download the full security scan report. Only available when the scan status is successful.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "description": "Deployment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "deployment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Get security scan download uri",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "GetSupportedProjectTypes",
+      "description": "Get supported project types - Returns the list of supported frameworks and runtimes",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "title": "Get supported project types",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "InstallGithubApp",
+      "description": "Install GitHub App - Connects a GitHub App installation to the user's account",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "code": {
+                "description": "OAuth code received from GitHub after user authorizes the app",
+                "example": "abc123def456",
+                "type": "string"
+              },
+              "installationId": {
+                "description": "GitHub App installation ID",
+                "example": 12345678,
+                "format": "int64",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "installationId",
+              "code"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Install github app",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "ListAPIKeys",
+      "description": "List API keys - Returns all API keys for the authenticated user",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "title": "List API keys",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListApps",
+      "description": "List apps - Returns all apps for the authenticated user",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "title": "List apps",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListConnectedGithubAccounts",
+      "description": "List connected GitHub accounts - Returns a list of all GitHub accounts connected to the user",
+      "inputSchema": {
+        "type": "object"
+      },
+      "annotations": {
+        "title": "List connected github accounts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListCronjobActivities",
+      "description": "List cronjob activities - Retrieves the last 10 execution activities for a cronjob, including status codes, success/failure, and logs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cronjob_id": {
+            "description": "Cronjob unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "cronjob_id"
+        ]
+      },
+      "annotations": {
+        "title": "List cronjob activities",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListCronjobs",
+      "description": "List cronjobs - Lists all cronjobs for a project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "annotations": {
+        "title": "List cronjobs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListDeployments",
+      "description": "List deployments - Returns all deployments for a project",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of deployments to return (default: 10, max: 20)",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of deployments to skip (default: 0)",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "annotations": {
+        "title": "List deployments",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListDisks",
+      "description": "List sandbox disks owned by the caller.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "description": "Maximum number of disks to return.",
+            "maximum": 500,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Pagination offset.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List disks",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListDomains",
+      "description": "List domains - Returns all custom domains for a project",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "annotations": {
+        "title": "List domains",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListGithubRepositories",
+      "description": "List GitHub repositories - Lists all repositories accessible through a GitHub installation",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "installation_id": {
+            "description": "GitHub App installation ID",
+            "type": "string"
+          }
+        },
+        "required": [
+          "installation_id"
+        ]
+      },
+      "annotations": {
+        "title": "List github repositories",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "ListGithubRepositoryBranches",
+      "description": "List repository branches - Lists all branches for a GitHub repository",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "installation_id": {
+            "description": "GitHub App installation ID",
+            "type": "string"
+          },
+          "page": {
+            "default": 1,
+            "description": "Page number for pagination",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "per-page": {
+            "default": 30,
+            "description": "Number of items per page",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "protected": {
+            "description": "Filter by protected status",
+            "enum": [
+              "true",
+              "false"
+            ],
+            "type": "string"
+          },
+          "repository": {
+            "description": "Repository full name (owner/repo)",
+            "example": "owner/repo",
+            "type": "string"
+          }
+        },
+        "required": [
+          "installation_id",
+          "repository"
+        ]
+      },
+      "annotations": {
+        "title": "List github repository branches",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "ListMyProjectTemplates",
+      "description": "List my project templates - Returns the authenticated user's project templates (all statuses), paginated.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List my project templates",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListNetworks",
+      "description": "List private sandbox networks owned by the caller.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "description": "Maximum number of networks to return.",
+            "maximum": 500,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Pagination offset.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List networks",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListProjectEnvironments",
+      "description": "List project environments - Returns all environments for a project",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "annotations": {
+        "title": "List project environments",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListProjectTemplateCounts",
+      "description": "List project template counts by category - Returns total count of published templates and per-category counts. Optional name search.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Filter counts by template name search",
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List project template counts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListProjectTemplatePurchases",
+      "description": "List project template purchases - Returns the authenticated user's project template purchases (paginated).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "default": 10,
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List project template purchases",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListProjectTemplateRejections",
+      "description": "List project template rejections - Returns rejection history for the template. Only the template owner can list rejections.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "template_id"
+        ]
+      },
+      "annotations": {
+        "title": "List project template rejections",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListProjectTransferHistory",
+      "description": "List project transfer history - Returns the transfer history of a project, showing all ownership transfers that have occurred.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "annotations": {
+        "title": "List project transfer history",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListProjects",
+      "description": "List all projects - Returns a list of all projects for the authenticated user",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app": {
+            "description": "Filter by app ID. Use 'null' to filter projects not assigned to any app",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of projects to return (default: 10, max: 20)",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Filter by project name (partial match, max 100 characters)",
+            "maxLength": 100,
+            "type": "string"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of projects to skip (default: 0)",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "status": {
+            "description": "Filter by project status. Defaults to active and deleting (excludes deleted)",
+            "enum": [
+              "active",
+              "deleting",
+              "deleted"
+            ],
+            "type": "string"
+          },
+          "type": {
+            "description": "Filter by project type",
+            "enum": [
+              "vcs",
+              "image",
+              "upload"
+            ],
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List projects",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListProjectsByApp",
+      "description": "List projects by app - Returns all projects associated with an app",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "description": "App unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of projects to return (default: 10, max: 20)",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of projects to skip (default: 0)",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "app_id"
+        ]
+      },
+      "annotations": {
+        "title": "List projects by app",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListPublishedProjectTemplates",
+      "description": "List published project templates - Returns a paginated list of published (listed) project templates. Optional auth; when authenticated, includes whether the user has purchased each template. Can filter by categories (comma-separated) and search by name.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "categories": {
+            "description": "Comma-separated category names to filter by",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of templates to return (default 10, max 20)",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Search by template name",
+            "type": "string"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of templates to skip (default 0)",
+            "minimum": 0,
+            "type": "integer"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List published project templates",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListSandboxDisks",
+      "description": "List disks attached to a sandbox, including mount status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "title": "List sandbox disks",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListSandboxProcesses",
+      "description": "List managed processes and PTYs in a sandbox.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ]
+      },
+      "annotations": {
+        "title": "List sandbox processes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListSandboxes",
+      "description": "List sandbox VMs owned by the caller.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "description": "Maximum number of sandboxes to return.",
+            "maximum": 500,
+            "type": "integer"
+          },
+          "offset": {
+            "description": "Pagination offset.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "status": {
+            "description": "Optional status filter. Empty or omitted returns any status.",
+            "enum": [
+              "running",
+              "creating",
+              "destroyed",
+              "failed"
+            ],
+            "type": "string"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List sandboxes",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ListServicesByApp",
+      "description": "List services by app - Returns all services associated with an app",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "description": "App unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of services to return (default: 10, max: 20)",
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "default": 0,
+            "description": "Number of services to skip (default: 0)",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "app_id"
+        ]
+      },
+      "annotations": {
+        "title": "List services by app",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "RefreshDomain",
+      "description": "Refresh domain - Triggers a refresh of the domain verification. Only available for domains in pending status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain_id": {
+            "description": "Domain unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "domain_id"
+        ]
+      },
+      "annotations": {
+        "title": "Refresh domain",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "RemoveProjectsFromApp",
+      "description": "Remove projects from app - Removes one or more projects from an app by setting their app_id to null",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "description": "App unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "projectIds": {
+                "description": "List of project IDs to add to or remove from the app",
+                "example": [
+                  "550e8400-e29b-41d4-a716-446655440000",
+                  "550e8400-e29b-41d4-a716-446655440001"
+                ],
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "projectIds"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "app_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Remove projects from app",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "RemoveServicesFromApp",
+      "description": "Remove services from app - Removes one or more services from an app by setting their app_id to null",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "description": "App unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "serviceIds": {
+                "description": "List of service IDs to add to or remove from the app",
+                "example": [
+                  "550e8400-e29b-41d4-a716-446655440000",
+                  "550e8400-e29b-41d4-a716-446655440001"
+                ],
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "serviceIds"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "app_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Remove services from app",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "ResizeSandboxProcessPTY",
+      "description": "Resize a running managed PTY.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "process_id": {
+            "description": "Managed PTY process identifier.",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "rows": {
+                "maximum": 65535,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "cols": {
+                "maximum": 65535,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "rows",
+              "cols"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "process_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Resize sandbox process PTY",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "RetriggerDeployment",
+      "description": "Retrigger deployment - Creates a new deployment with the same source as an existing deployment. The settings can be taken from either the project (current project settings) or the original deployment (deployment settings) only works when VCS.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "description": "Deployment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "settings": {
+            "default": "deployment",
+            "description": "Which settings to use for the new deployment. \"project\": Use current project settings. \"deployment\": Use settings from the original deployment (default).",
+            "enum": [
+              "project",
+              "deployment"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "deployment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Retrigger deployment",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "RetriggerSecurityScan",
+      "description": "Retrigger security scan - Retriggers a failed security scan. Only available when the scan status is failed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "description": "Deployment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "deployment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Retrigger security scan",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "RevokeAPIKey",
+      "description": "Revoke API key - Revokes an API key, making it unusable",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "api_key_id": {
+            "description": "API key unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "api_key_id"
+        ]
+      },
+      "annotations": {
+        "title": "Revoke API key",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "SignalSandboxProcess",
+      "description": "Send a signal to a managed process group or PTY foreground group.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "process_id": {
+            "description": "Managed process identifier.",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "signal": {
+                "description": "Signal sent to the process group or PTY foreground group.",
+                "enum": [
+                  "SIGHUP",
+                  "SIGINT",
+                  "SIGQUIT",
+                  "SIGKILL",
+                  "SIGTERM",
+                  "SIGUSR1",
+                  "SIGUSR2",
+                  "SIGWINCH"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "signal"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "process_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Signal sandbox process",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "SuspendCronjob",
+      "description": "Suspend a cronjob - Suspends a cronjob, pausing its scheduled executions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cronjob_id": {
+            "description": "Cronjob unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "cronjob_id"
+        ]
+      },
+      "annotations": {
+        "title": "Suspend cronjob",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "TerminateSandboxProcess",
+      "description": "Terminate a complete managed process tree and return its final details.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "process_id": {
+            "description": "Managed process identifier.",
+            "type": "string"
+          },
+          "grace_ms": {
+            "default": 1000,
+            "description": "Grace period before the complete process tree is forcibly terminated.",
+            "maximum": 60000,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "process_id"
+        ]
+      },
+      "annotations": {
+        "title": "Terminate sandbox process",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "TransferProject",
+      "description": "Transfer project ownership - Transfers project ownership to the authenticated user using a valid transfer token. The token must be obtained from the transfer-uri endpoint by the current project owner.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "token": {
+            "description": "Transfer token obtained from the transfer-uri endpoint",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "token"
+        ]
+      },
+      "annotations": {
+        "title": "Transfer project",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "TriggerLatestDeployment",
+      "description": "Trigger latest deployment - Triggers a new deployment for the latest commit on the specified branch (or default branch if not specified). Only available for VCS projects.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "branch": {
+            "description": "Branch name to deploy from. Defaults to the repository's default branch if not specified.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id"
+        ]
+      },
+      "annotations": {
+        "title": "Trigger latest deployment",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "TriggerSecurityScan",
+      "description": "Trigger security scan - Creates and triggers a new security scan for a deployment. Security scanning must be enabled for the project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "description": "Deployment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "deployment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Trigger security scan",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UnsuspendCronjob",
+      "description": "Unsuspend a cronjob - Resumes a suspended cronjob, restarting its scheduled executions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cronjob_id": {
+            "description": "Cronjob unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "cronjob_id"
+        ]
+      },
+      "annotations": {
+        "title": "Unsuspend cronjob",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UpdateAPIKey",
+      "description": "Update API key - Updates the name and description of an API key",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "api_key_id": {
+            "description": "API key unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "description": {
+                "example": "Updated API key description",
+                "maxLength": 2048,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9 _-]+$",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "example": "updated-api-key",
+                "maxLength": 48,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9-]+$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "api_key_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Update API key",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UpdateApp",
+      "description": "Update app - Updates an app's name, description, and color",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "description": "App unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "color": {
+                "description": "Hex color code for the app",
+                "example": "#3B82F6",
+                "pattern": "^#[0-9A-Fa-f]{6}$",
+                "type": "string"
+              },
+              "description": {
+                "description": "Description of the app",
+                "example": "Updated description",
+                "maxLength": 2048,
+                "minLength": 1,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "name": {
+                "description": "Name of the app",
+                "example": "My Updated Application",
+                "maxLength": 255,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "app_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Update app",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UpdateCronjob",
+      "description": "Update a cronjob - Updates the name, schedule, and settings of a cronjob.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "name": {
+                "description": "Name of the cronjob",
+                "example": "health-check-updated",
+                "maxLength": 255,
+                "minLength": 1,
+                "type": "string"
+              },
+              "schedule": {
+                "description": "Cron schedule expression",
+                "example": "0 * * * *",
+                "maxLength": 256,
+                "type": "string"
+              },
+              "settings": {
+                "description": "Cronjob type-specific settings",
+                "oneOf": [
+                  {
+                    "properties": {
+                      "body": {
+                        "description": "Request body",
+                        "maxLength": 65536,
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "headers": {
+                        "additionalProperties": {
+                          "type": "string"
+                        },
+                        "description": "HTTP headers to include in the request",
+                        "example": {
+                          "Authorization": "Bearer token"
+                        },
+                        "type": "object"
+                      },
+                      "method": {
+                        "description": "HTTP method",
+                        "enum": [
+                          "GET",
+                          "POST",
+                          "PUT",
+                          "DELETE",
+                          "PATCH",
+                          "HEAD"
+                        ],
+                        "example": "GET",
+                        "type": "string"
+                      },
+                      "path": {
+                        "description": "Request path (must start with /)",
+                        "example": "/api/health",
+                        "maxLength": 2048,
+                        "type": "string"
+                      },
+                      "timeoutInSeconds": {
+                        "description": "Request timeout in seconds",
+                        "example": 5,
+                        "maximum": 5,
+                        "minimum": 1,
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "method"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "schedule"
+            ],
+            "type": "object"
+          },
+          "cronjob_id": {
+            "description": "Cronjob unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "cronjob_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Update cronjob",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UpdateDomainEnvironment",
+      "description": "Update domain environment - Updates the environment assignment for a domain. The domain must be in active status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "environmentId": {
+                "description": "Environment ID to assign the domain to",
+                "example": "550e8400-e29b-41d4-a716-446655440000",
+                "format": "uuid",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "domain_id": {
+            "description": "Domain unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "domain_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Update domain environment",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UpdateProject",
+      "description": "Update project - Updates project display name and description",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "description": {
+                "example": "Updated description",
+                "maxLength": 2048,
+                "minLength": 4,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "displayName": {
+                "example": "My Updated Application",
+                "maxLength": 48,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9 _-]+$",
+                "type": "string"
+              },
+              "enabledSecurityScan": {
+                "description": "Enable or disable security scanning for the project",
+                "example": false,
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "displayName"
+            ],
+            "type": "object"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Update project",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UpdateProjectEnvironment",
+      "description": "Update project environment - Updates environment description, branch (for VCS projects), and auto-promote settings. For VCS projects: branch is required and must exist in the repository. For image projects: branch should be omitted or null.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "branch": {
+                "description": "For VCS projects: The branch name to associate with the environment. Must exist in the repository. For image projects: This field should be omitted or null.",
+                "example": "main",
+                "maxLength": 255,
+                "minLength": 1,
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "description": {
+                "example": "Updated production environment",
+                "maxLength": 2048,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9 _-]+$",
+                "type": "string"
+              },
+              "displayName": {
+                "description": "Display name for the environment",
+                "example": "Production",
+                "maxLength": 48,
+                "minLength": 4,
+                "pattern": "^[a-zA-Z0-9 _-]+$",
+                "type": "string"
+              },
+              "isAutoPromoteEnabled": {
+                "example": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "displayName",
+              "description"
+            ],
+            "type": "object"
+          },
+          "environment_id": {
+            "description": "Environment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "environment_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Update project environment",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UpdateProjectEnvironmentEnvironmentVariables",
+      "description": "Update environment variables - Updates runtime environment variables and settings for an environment. For image projects: can update both port and runEnvs. For VCS projects: can only update runEnvs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "port": {
+                "description": "Port number the application listens on (for image projects only)",
+                "example": 8080,
+                "maximum": 65535,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "runEnvs": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Runtime environment variables",
+                "example": {
+                  "API_KEY": "updated-prod-key",
+                  "DATABASE_URL": "postgresql://prod-db:5432/mydb"
+                },
+                "type": "object"
+              }
+            },
+            "required": [
+              "runEnvs"
+            ],
+            "type": "object"
+          },
+          "environment_id": {
+            "description": "Environment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "environment_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Update project environment environment variables",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UpdateProjectEnvironmentResources",
+      "description": "Update environment resources - Updates CPU, memory, and replica settings for an environment",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "cpu": {
+                "example": 500,
+                "maximum": 500,
+                "minimum": 200,
+                "type": "integer"
+              },
+              "memory": {
+                "example": 1024,
+                "maximum": 1024,
+                "minimum": 500,
+                "type": "integer"
+              },
+              "replicas": {
+                "example": 2,
+                "maximum": 3,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "cpu",
+              "memory",
+              "replicas"
+            ],
+            "type": "object"
+          },
+          "environment_id": {
+            "description": "Environment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "environment_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Update project environment resources",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UpdateProjectSettings",
+      "description": "Update project settings - Updates build and runtime settings for a project. For VCS projects: accepts VCSSettings schema with all build/runtime configuration options. For image projects: accepts ImageSettings schema with port and runtime environment variables. For upload projects: accepts UploadSettings schema with build and runtime configuration options.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "oneOf": [
+              {
+                "description": "Build and runtime settings for VCS projects",
+                "properties": {
+                  "buildCommand": {
+                    "description": "Command to build the project",
+                    "example": "npm run build",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "buildDir": {
+                    "description": "Directory where build output is located",
+                    "example": "dist",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "buildFlag": {
+                    "description": "Additional flags to pass to the build command",
+                    "example": "-trimpath",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "buildFlags": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Build-time environment variables (also accepts buildVars)",
+                    "example": {
+                      "NEXT_PUBLIC_API_URL": "https://api.example.com",
+                      "NODE_ENV": "production"
+                    },
+                    "type": "object"
+                  },
+                  "buildVars": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Build-time environment variables (alternative to buildFlags)",
+                    "example": {
+                      "NEXT_PUBLIC_API_URL": "https://api.example.com",
+                      "NODE_ENV": "production"
+                    },
+                    "type": "object"
+                  },
+                  "directoryPath": {
+                    "description": "Project directory path within the repository (defaults to root)",
+                    "example": ".",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "framework": {
+                    "description": "Framework name (e.g., nextjs, reactjs-spa, reactjs-ssr). If specified, runtime must be compatible.",
+                    "example": "nextjs",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "hasDockerfile": {
+                    "default": false,
+                    "description": "Whether the project has a Dockerfile (if true, build settings may be ignored)",
+                    "example": false,
+                    "type": "boolean"
+                  },
+                  "ignoreBranches": {
+                    "description": "List of exact branch names to ignore for automatic deployments (not regex patterns)",
+                    "example": [
+                      "develop",
+                      "staging"
+                    ],
+                    "items": {
+                      "maxLength": 255,
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "installCommand": {
+                    "description": "Command to install dependencies",
+                    "example": "npm install",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "port": {
+                    "description": "Port number the application listens on",
+                    "example": 3000,
+                    "maximum": 65535,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "runCommand": {
+                    "description": "Command to run the application",
+                    "example": "npm run start",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "runEnvs": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Runtime environment variables",
+                    "example": {
+                      "API_KEY": "secret-key",
+                      "DATABASE_URL": "postgresql://localhost:5432/mydb"
+                    },
+                    "type": "object"
+                  },
+                  "runFlag": {
+                    "description": "Additional flags to pass to the run command",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "runtime": {
+                    "description": "Runtime environment (e.g., node:20, golang:1.25, bun:1.3). Required if framework is not specified.",
+                    "example": "node:20",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "useBuildAI": {
+                    "default": false,
+                    "description": "Whether to use Build AI for automated build configuration",
+                    "example": false,
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "description": "Settings for image type projects",
+                "not": {
+                  "properties": {
+                    "buildCommand": {
+                      "type": "string"
+                    },
+                    "directoryPath": {
+                      "type": "string"
+                    },
+                    "framework": {
+                      "type": "string"
+                    },
+                    "hasDockerfile": {
+                      "type": "boolean"
+                    },
+                    "ignoreBranches": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "installCommand": {
+                      "type": "string"
+                    },
+                    "runtime": {
+                      "type": "string"
+                    },
+                    "useBuildAI": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                "properties": {
+                  "port": {
+                    "description": "Port number the application listens on",
+                    "example": 8080,
+                    "maximum": 65535,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "runEnvs": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Runtime environment variables",
+                    "example": {
+                      "API_KEY": "secret-key",
+                      "DATABASE_URL": "postgresql://localhost:5432/mydb"
+                    },
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "port"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "not": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "port": {
+                          "maximum": 65535,
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        "runEnvs": {
+                          "additionalProperties": {
+                            "type": "string"
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "port"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "properties": {
+                            "ignoreBranches": {
+                              "items": {
+                                "type": "string"
+                              },
+                              "type": "array"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        {
+                          "properties": {
+                            "buildFlags": {
+                              "additionalProperties": {
+                                "type": "string"
+                              },
+                              "type": "object"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "description": "Build and runtime settings for upload type projects",
+                "properties": {
+                  "buildCommand": {
+                    "description": "Command to build the project",
+                    "example": "npm run build",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "buildDir": {
+                    "description": "Directory where build output is located",
+                    "example": "dist",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "buildFlag": {
+                    "description": "Additional flags to pass to the build command",
+                    "example": "-trimpath",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "buildVars": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Build-time environment variables",
+                    "example": {
+                      "NEXT_PUBLIC_API_URL": "https://api.example.com",
+                      "NODE_ENV": "production"
+                    },
+                    "type": "object"
+                  },
+                  "directoryPath": {
+                    "description": "Project directory path within the uploaded files (defaults to root)",
+                    "example": ".",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "framework": {
+                    "description": "Framework name (e.g., nextjs, reactjs-spa, reactjs-ssr). Required if useBuildAI is false and hasDockerfile is false.",
+                    "example": "nextjs",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "hasDockerfile": {
+                    "default": false,
+                    "description": "Whether the project has a Dockerfile (if true, build settings may be ignored)",
+                    "example": false,
+                    "type": "boolean"
+                  },
+                  "installCommand": {
+                    "description": "Command to install dependencies",
+                    "example": "npm install",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "port": {
+                    "description": "Port number the application listens on",
+                    "example": 80,
+                    "maximum": 65535,
+                    "minimum": 1,
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "runCommand": {
+                    "description": "Command to run the application",
+                    "example": "npm run start",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "runEnvs": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Runtime environment variables",
+                    "example": {
+                      "API_KEY": "secret-key",
+                      "DATABASE_URL": "postgresql://localhost:5432/mydb"
+                    },
+                    "type": "object"
+                  },
+                  "runFlag": {
+                    "description": "Additional flags to pass to the run command",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "runtime": {
+                    "description": "Runtime environment (e.g., node:20, golang:1.25, bun:1.3, build-ai). Use \"build-ai\" to enable Build AI.",
+                    "example": "build-ai",
+                    "maxLength": 255,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "useBuildAI": {
+                    "default": false,
+                    "description": "Whether to use Build AI for automated build configuration (should be true when runtime is \"build-ai\")",
+                    "example": true,
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            ]
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Update project settings",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UpdateProjectTemplate",
+      "description": "Update project template - Updates the template metadata (name, description, overview, amount, use cases, video URL, image URI, categories). User must own the template.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "amount": {
+                "maximum": 5000,
+                "minimum": 0,
+                "type": "number"
+              },
+              "categories": {
+                "items": {
+                  "maxLength": 128,
+                  "type": "string"
+                },
+                "maxItems": 5,
+                "type": "array"
+              },
+              "description": {
+                "maxLength": 10000,
+                "minLength": 100,
+                "type": "string"
+              },
+              "imageUri": {
+                "maxLength": 100,
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 100,
+                "minLength": 10,
+                "type": "string"
+              },
+              "overview": {
+                "maxLength": 10000,
+                "minLength": 100,
+                "type": "string"
+              },
+              "useCases": {
+                "maxLength": 10000,
+                "minLength": 100,
+                "type": "string"
+              },
+              "videoUrl": {
+                "format": "uri",
+                "maxLength": 100,
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "overview",
+              "useCases",
+              "videoUrl",
+              "imageUri"
+            ],
+            "type": "object"
+          },
+          "template_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "template_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Update project template",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UpdateProjectTemplateStatus",
+      "description": "Send project template for review - Transitions template status from draft or rejected to underReview. No request body. User must own the template.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "template_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "template_id"
+        ]
+      },
+      "annotations": {
+        "title": "Update project template status",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UpdateSandbox",
+      "description": "Partially update sandbox settings such as ingress and auto-pause.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "body": {
+            "description": "Partial sandbox update. Omitted fields are left unchanged.",
+            "properties": {
+              "ingress_enabled": {
+                "description": "Enable or disable HTTP ingress for this sandbox.",
+                "type": "boolean"
+              },
+              "auto_pause_after_seconds": {
+                "description": "Idle timeout in seconds. Valid range is 60 to 86400.",
+                "maximum": 86400,
+                "minimum": 60,
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "disable_auto_pause": {
+                "description": "Set true to clear auto_pause_after_seconds.",
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Update sandbox",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UploadDeploymentBase64Files",
+      "description": "Upload deployment files (Base64) - Creates a new deployment by uploading base64-encoded files. Only available for upload type projects. File contents must be base64-encoded.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "files": {
+                "description": "Array of files to upload (maximum 100 files)",
+                "items": {
+                  "properties": {
+                    "content": {
+                      "description": "File content (plain text for /files endpoint, base64-encoded for /files/base64 endpoint)",
+                      "example": "<!DOCTYPE html><html><body>Hello</body></html>",
+                      "type": "string"
+                    },
+                    "path": {
+                      "description": "File path relative to project root",
+                      "example": "index.html",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "content"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 100,
+                "type": "array"
+              }
+            },
+            "required": [
+              "files"
+            ],
+            "type": "object"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Upload deployment base64 files",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UploadDeploymentFiles",
+      "description": "Upload deployment files - Creates a new deployment by uploading files directly. Only available for upload type projects. Files are provided as an array of path/content pairs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "files": {
+                "description": "Array of files to upload (maximum 100 files)",
+                "items": {
+                  "properties": {
+                    "content": {
+                      "description": "File content (plain text for /files endpoint, base64-encoded for /files/base64 endpoint)",
+                      "example": "<!DOCTYPE html><html><body>Hello</body></html>",
+                      "type": "string"
+                    },
+                    "path": {
+                      "description": "File path relative to project root",
+                      "example": "index.html",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "content"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 100,
+                "type": "array"
+              }
+            },
+            "required": [
+              "files"
+            ],
+            "type": "object"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Upload deployment files",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "UploadDeploymentZip",
+      "description": "Upload deployment as ZIP - Creates a new deployment by uploading a ZIP file. Only available for upload type projects.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "properties": {
+              "file": {
+                "description": "ZIP file containing deployment files",
+                "format": "binary",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Upload deployment zip",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "WaitForSandboxProcess",
+      "description": "Long-poll until a managed process leader or complete process tree exits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "process_id": {
+            "description": "Managed process identifier.",
+            "type": "string"
+          },
+          "scope": {
+            "default": "leader",
+            "description": "Wait for the leader or the complete process tree.",
+            "enum": [
+              "leader",
+              "tree"
+            ],
+            "type": "string"
+          },
+          "timeout_ms": {
+            "default": 30000,
+            "description": "Maximum long-poll duration. Zero or omitted uses 30000 ms.",
+            "maximum": 30000,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "process_id"
+        ]
+      },
+      "annotations": {
+        "title": "Wait for sandbox process",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "WakeupDeployment",
+      "description": "Wake up deployment - Wakes up a sleeping deployment by transitioning it to deploying state. If the project has reached the maximum number of deployed deployments, the oldest deployed deployment will be terminated to make room.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "description": "Deployment unique identifier",
+            "format": "uuid",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project unique identifier",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_id",
+          "deployment_id"
+        ]
+      },
+      "annotations": {
+        "title": "Wakeup deployment",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "WriteSandboxProcessInput",
+      "description": "Write base64-encoded bytes to a managed process stdin or PTY.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "Sandbox identifier.",
+            "type": "string"
+          },
+          "process_id": {
+            "description": "Managed process identifier.",
+            "type": "string"
+          },
+          "body": {
+            "properties": {
+              "data_base64": {
+                "description": "Bytes to write, encoded as base64.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "data_base64"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "process_id",
+          "body"
+        ]
+      },
+      "annotations": {
+        "title": "Write sandbox process input",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "version": "1.0.0"
+}

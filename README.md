@@ -4,6 +4,7 @@
 [![Build Status](https://img.shields.io/github/actions/workflow/status/NodeOps-app/createos-mcp/ci.yaml?branch=main&logo=github)](https://github.com/NodeOps-app/createos-mcp/actions)
 [![Last Commit](https://img.shields.io/github/last-commit/NodeOps-app/createos-mcp?logo=github)](https://github.com/NodeOps-app/createos-mcp/commits/main)
 [![NodeOps-app/createos-mcp MCP server](https://glama.ai/mcp/servers/NodeOps-app/createos-mcp/badges/score.svg)](https://glama.ai/mcp/servers/NodeOps-app/createos-mcp)
+[![MCP Badge](https://lobehub.com/badge/mcp/nodeops-app-createos-mcp)](https://lobehub.com/mcp/nodeops-app-createos-mcp)
 
 # CreateOS MCP
 
@@ -15,7 +16,7 @@
 
 The [Model Context Protocol (MCP)](https://modelcontextprotocol.io) is an open standard originated by Anthropic that enables AI assistants — Claude, Cursor, GitHub Copilot, Windsurf, Gemini, and others — to securely connect to external tools, APIs, and services through a unified interface. The latest MCP Authorization and Streamable HTTP specifications are fully implemented.
 
-**CreateOS MCP** is a production-grade MCP server that exposes **85+ tools** for full-stack application deployment and infrastructure management on the [CreateOS](https://createos.sh/app) platform. Connect it once to your AI coding tool, then deploy projects, manage environments, configure domains, run security scans, analyze deployment metrics, and more — all through natural language.
+**CreateOS MCP** is a production-grade MCP server that exposes **110+ tools** for full-stack application deployment and infrastructure management on the [CreateOS](https://createos.sh/app) platform. Connect it once to your AI coding tool, then deploy projects, manage environments, configure domains, run security scans, analyze deployment metrics, and more — all through natural language.
 
 Instead of switching between dashboards, CLIs, and documentation, you stay in your editor and let your AI handle the infrastructure. CreateOS MCP turns prompts like *"deploy my app from this GitHub repo"* or *"scale the staging environment to 3 replicas"* into real actions, executed instantly.
 
@@ -25,7 +26,7 @@ Built in Go for performance and reliability, the server supports both **Streamab
 
 ## Features
 
-- 🚀 **85+ MCP Tools** — Full coverage of the CreateOS platform API: projects, deployments, environments, domains, templates, and more
+- 🚀 **110+ MCP Tools** — Full coverage of the CreateOS platform API: projects, deployments, environments, domains, templates, and more
 - 🔌 **9 Supported Clients** — Cursor, VS Code + Copilot, Claude Desktop, Claude Code, Windsurf, Gemini CLI, Gemini Code Assist, Opencode, Zapier, and ElevenLabs
 - 🔐 **Secure Authentication** — API key and OAuth 2.0 with Dynamic Client Registration (RFC 7591), Protected Resource Metadata (RFC 9728)
 - ⚡ **Dual Transport** — Streamable HTTP for remote access, stdio for local/embedded use
@@ -203,7 +204,7 @@ npx @modelcontextprotocol/inspector
 
 ## Supported Tools
 
-The server exposes **85+ tools** organized into the following categories:
+The server exposes **110+ tools** organized into the following categories:
 
 | Category | Tools | Description |
 |----------|-------|-------------|
