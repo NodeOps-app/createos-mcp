@@ -1,10 +1,34 @@
 package main
 
 import (
+	"encoding/json"
 	"testing"
 
 	"github.com/mark3labs/mcp-go/server"
 )
+
+func hasCmdProperty(value any) bool {
+	switch value := value.(type) {
+	case map[string]any:
+		if properties, ok := value["properties"].(map[string]any); ok {
+			if _, ok := properties["cmd"]; ok {
+				return true
+			}
+		}
+		for _, child := range value {
+			if hasCmdProperty(child) {
+				return true
+			}
+		}
+	case []any:
+		for _, child := range value {
+			if hasCmdProperty(child) {
+				return true
+			}
+		}
+	}
+	return false
+}
 
 func checkAnnotations(t *testing.T, s *server.MCPServer, wantCount int) {
 	t.Helper()
@@ -24,7 +48,21 @@ func checkAnnotations(t *testing.T, s *server.MCPServer, wantCount int) {
 		if *a.ReadOnlyHint && *a.DestructiveHint {
 			t.Errorf("%s: read-only and destructive at once", name)
 		}
-		if _, runsCmd := st.Tool.InputSchema.Properties["cmd"]; runsCmd && !*a.DestructiveHint {
+		schema := st.Tool.RawInputSchema
+		if schema == nil {
+			var err error
+			schema, err = json.Marshal(st.Tool.InputSchema)
+			if err != nil {
+				t.Errorf("%s: marshal input schema: %v", name, err)
+				continue
+			}
+		}
+		var input any
+		if err := json.Unmarshal(schema, &input); err != nil {
+			t.Errorf("%s: parse input schema: %v", name, err)
+			continue
+		}
+		if hasCmdProperty(input) && !*a.DestructiveHint {
 			t.Errorf("%s: takes a cmd but is not destructive", name)
 		}
 		if len(name) >= 64 {
