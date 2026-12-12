@@ -24,6 +24,9 @@ func checkAnnotations(t *testing.T, s *server.MCPServer, wantCount int) {
 		if *a.ReadOnlyHint && *a.DestructiveHint {
 			t.Errorf("%s: read-only and destructive at once", name)
 		}
+		if _, runsCmd := st.Tool.InputSchema.Properties["cmd"]; runsCmd && !*a.DestructiveHint {
+			t.Errorf("%s: takes a cmd but is not destructive", name)
+		}
 		if len(name) >= 64 {
 			t.Errorf("%s: name is 64 characters or more", name)
 		}
@@ -39,7 +42,7 @@ func TestFullServerAnnotations(t *testing.T) {
 		"ResizeSandboxProcessPTY":  {false, true, false},
 		"SignalSandboxProcess":     {false, true, false},
 		"TerminateSandboxProcess":  {false, true, false},
-		"CreateSandboxProcess":     {false, false, true},
+		"CreateSandboxProcess":     {false, true, true},
 		"WriteSandboxProcessInput": {false, true, true},
 	}
 	server := NewMCPServer()

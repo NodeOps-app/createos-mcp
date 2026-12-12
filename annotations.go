@@ -26,6 +26,8 @@ var kindByVerb = []struct {
 	verb string
 	kind toolKind
 }{
+	// Before "Create": it starts a caller-chosen command, like Exec.
+	{"CreateSandboxProcess", destructive},
 	{"Get", readOnly}, {"List", readOnly}, {"Check", readOnly}, {"Download", readOnly}, {"Wait", readOnly},
 	{"Create", additive}, {"Add", additive}, {"Attach", additive}, {"Assign", additive},
 	{"Deploy", additive}, {"Trigger", additive}, {"Retrigger", additive},
