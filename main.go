@@ -202,7 +202,7 @@ func prmMetadataHandler() http.Handler {
 
 		prm := PRMMetadata{
 			Resource:             config.Cfg.BaseURL,
-			AuthorizationServers: []string{config.Cfg.BaseURL},
+			AuthorizationServers: []string{config.Cfg.AuthorizationServerUrl},
 			ScopesSupported:      config.Cfg.SupportedScopes,
 		}
 
@@ -253,7 +253,7 @@ func oauthAuthorizationServerHandler() http.Handler {
 			CodeChallengeMethodsSupported:     config.Cfg.CodeChallengeMethodsSupported,
 			RevocationEndpoint:                config.Cfg.RevokeEndpoint,
 			SupportedScopes:                   config.Cfg.SupportedScopes,
-			RegistrationEndpoint:              fmt.Sprintf("%s/register", config.Cfg.BaseURL),
+			RegistrationEndpoint:              strings.TrimRight(config.Cfg.AuthorizationServerUrl, "/") + "/register",
 			TokenEndpointAuthMethodsSupported: config.Cfg.TokenEndpointAuthMethodsSupported,
 		}
 
